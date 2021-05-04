@@ -1,9 +1,34 @@
 Figura adds a special Vector data type for optimizing vector math and keeping it clean.
 
+This page may seem a bit daunting, but each entry will also contain a tutorial to intuitively introduce you to using this fancy API. <br/>
+Complete each tutorial in order, with a new blank avatar with an empty model and a new script.
+
 # Create a Vector: **`vectors.of({x, y, z, w, t, h})`**
 Creates a new Vector value from the values passed in the table. <br/>
 The table passed into this function can be anywhere from 0 (`{}`) to 6 (`{a, b, c, d, e, f}`) values in length. <br/>
 If your vector was created with a size smaller than 6, you can still get all values 1-6, those you did not specify will default to 0. <br/>
+
+### Tutorial 1
+Start with your empty script file. It should look like this.
+```lua
+function tick()
+end
+
+function render(delta)
+end
+```
+Create a vector variable and `log()` it every tick.
+```lua
+myVector = vectors.of({1, 2, 3})
+
+function tick()
+    log(myVector)
+end
+
+function render(delta)
+end
+```
+This code should log `vector: x=1.000000, y=2.000000, z=3.000000, w=0.00000, t=0.00000, h=0.00000` repeatedly in chat.
 
 # Getting Vector Values
 You can get each value of a vector either by name or by number. <br/>
