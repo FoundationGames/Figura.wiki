@@ -1,5 +1,6 @@
 Figura adds a special Vector data type for optimizing vector math and keeping it clean.
 
+## Tutorials:
 This page may seem a bit daunting, but each entry will also contain a tutorial to intuitively introduce you to using this fancy API. <br/>
 Complete each tutorial in order, with a new blank avatar with an empty model and a new script.
 
@@ -45,7 +46,34 @@ Value #`2`: - `y`, `g`, `v`, `yaw`, `volume` <br/>
 Value #`3`: - `z`, `b`, `roll` <br/>
 Value #`4`: - `w`, `a` <br/>
 Value #`5`: - `t` <br/>
-Value #`6`: - `h` 
+Value #`6`: - `h`
+
+### Tutorial 2
+Define your vector *inside* the `tick()` function instead of above it. <br/>
+This is so that instead of creating it once when the script starts, it will be re-created each tick.
+```lua
+function tick()
+    myVector = vectors.of({1, 2, 3})
+    log(myVector)
+end
+
+function render(delta)
+end
+```
+Instead of creating a new vector, get the player's position instead. The player's position is also a vector. <br/>
+Since we are re-creating the vector each tick now, its value will always be the player's current position. <br/>
+Change the `log()` statement to log `myVector.x` instead of just `myVector`.
+```lua
+function tick()
+    myVector = player.getPos()
+    log(myVector.x)
+end
+
+function render(delta)
+end
+```
+This code will repeatedly print the player's **x** position in chat. Notice how the number changes as you move. <br/>
+Try this: Replace the `x` in `myVector.x` with a different value name (see above this tutorial for all names), and see what gets logged to chat.
 
 # Basic Vector Arithmetic
 You can add, subtract, multiply, and divide vectors with the basic lua operators.
@@ -63,4 +91,4 @@ Gets the length, or magnitude, of the vector. <br/>
 The length or magnitude of the vector can be thought of as such: <br/>
 Imagine the values in the vector are coordinates. The length of your vector would be the distance from the origin (0, 0, 0, ...) to your vector's coordinates.
 
-***This function DOES NOT RETURN THE NUMBER OF VALUES IN THE VECTOR. That will always be 6 to you as the programmer.***
+***This function DOES NOT RETURN THE NUMBER OF VALUES IN THE VECTOR.***
