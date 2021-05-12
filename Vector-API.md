@@ -85,6 +85,32 @@ Example of subtracting: `vecA - vecB` <br/>
 Example of multiplying: `vecA * vecB` <br/>
 Example of dividing: `vecA / vecB`
 
+### Tutorial 3
+Let's keep track of the player's location. <br/>
+Store the player's position when the script starts in a vector variable at the top of the script.
+```lua
+playerStartPos = player.getPos()
+
+function tick()
+end
+
+function render(delta)
+end
+```
+To get the difference between the player's start position and their current position, subtract the two positions. <br/>
+You can log this vector variable.
+```lua
+playerStartPos = player.getPos()
+
+function tick()
+    positionDifference = playerStartPos - player.getPos()
+    log(positionDifference)
+end
+
+function render(delta)
+end
+```
+
 # `vector.getLength() : number`
 Gets the length, or magnitude, of the vector. <br/>
 
@@ -92,3 +118,18 @@ The length or magnitude of the vector can be thought of as such: <br/>
 Imagine the values in the vector are coordinates. The length of your vector would be the distance from the origin (0, 0, 0, ...) to your vector's coordinates.
 
 ***This function DOES NOT RETURN THE NUMBER OF VALUES IN THE VECTOR.***
+
+### Tutorial 4
+Use the previous tutorial's code, however instead of simply logging the vector itself, log the length of the vector.
+This will effectively give you the distance between the starting position and the player's current position.
+```lua
+playerStartPos = player.getPos()
+
+function tick()
+    positionDifference = playerStartPos - player.getPos()
+    log(positionDifference.getLength())
+end
+
+function render(delta)
+end
+```
